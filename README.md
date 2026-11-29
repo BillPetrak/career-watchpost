@@ -1,12 +1,20 @@
 # Career WatchPost
 
+[![Release: v1.2.2](https://img.shields.io/badge/release-v1.2.2-blue)](https://github.com/BillPetrak/career-watchpost/releases/tag/v1.2.2)
+[![Python: 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue)](https://docs.python.org/3/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688)](https://fastapi.tiangolo.com/)
+[![SQLite](https://img.shields.io/badge/SQLite-003B57)](https://www.sqlite.org/docs.html)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Career WatchPost is a privacy-first, local-first career management application
 combining automated job discovery, explainable job matching, adaptive
-recommendations, application tracking, and local résumé intelligence.
+recommendations, application tracking, and structured résumé data extraction.
 
 Built with Python, FastAPI and SQLite, it uses deterministic algorithms, modular
 collection adapters and human-reviewed career profiles to provide a transparent
 and privacy-conscious career management workflow.
+
+[Feature tour](docs/portfolio-demo.md) · [Quick start](#quick-start) · [Architecture](#architecture) · [Documentation](#documentation) · [Latest release](https://github.com/BillPetrak/career-watchpost/releases/tag/v1.2.2)
 
 ## Capabilities
 
@@ -25,10 +33,19 @@ and privacy-conscious career management workflow.
 ## Application preview
 
 The [portfolio feature tour](docs/portfolio-demo.md) explains the five
-fictional-data captures and links to each image. The captures are reviewed
-artifacts, not a fixture generator: a fresh checkout does not recreate them.
+screenshots captured from the actual application using fictional disposable
+data and links to each image. The captures are reviewed artifacts, not a
+fixture generator: a fresh checkout does not recreate them.
+
+Today brings daily review priorities and application workflow context into one
+view.
 
 ![Today workspace](docs/assets/portfolio-screenshots/01-today-workflow.png)
+
+Review displays job matches and deterministic score components for inspection
+before a human review decision.
+
+![Review workspace showing job matches and explainable score components](docs/assets/portfolio-screenshots/02-review-scoring.png)
 
 ## Quick start
 
@@ -81,6 +98,8 @@ The core is modular Python and SQLite, with bounded collector adapters, a
 FastAPI loopback interface, deterministic grouping and ranking, explicit writer
 locks, and immutable résumé provenance. The architecture diagram is
 [available as SVG](docs/assets/career-watchpost-architecture.svg).
+
+![Career WatchPost architecture: public job feeds and private inputs connect to a local Python and SQLite core serving the loopback web UI and CLI](docs/assets/career-watchpost-architecture.svg)
 
 Important boundaries include fail-closed private-file handling, bounded input
 and provider responses, no automatic application submission, and no external
